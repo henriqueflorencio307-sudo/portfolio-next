@@ -10,10 +10,13 @@ import { useEffect, useRef, useState } from "react";
 export function HeaderComponent() {
   const { t, i18n } = useTranslation("global");
   const navItems = t("header.sections", { returnObjects: true }) as NavItem[];
-  const [open, setOpen] = useState<boolean>(false);
+  const [_, setOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
+  const drawerRef = useRef<HTMLInputElement>(null);
 
-
+  function closeDrawer() {
+    if (drawerRef.current) drawerRef.current.checked = false;
+  }
 
   const langs = [
     { url: "/images/languages/espanha.png", name: "es" },
@@ -37,7 +40,12 @@ export function HeaderComponent() {
   // restante do JSX igual, sem nenhuma alteração
   return (
     <section className="z-20 drawer text-base-content">
-      <input id="my-drawer-3" type="checkbox" className="drawer-toggle" />
+      <input
+        id="my-drawer-3"
+        type="checkbox"
+        className="drawer-toggle"
+        ref={drawerRef}
+      />
       <div className="drawer-content flex flex-col">
         {/* Navbar */}
         <div className="w-full navbar pt-4 p-5 fixed bg-base-300">
@@ -85,7 +93,11 @@ export function HeaderComponent() {
             <div className="menu menu-horizontal menu-lg flex-nowrap md:gap-4 gap-1 rounded-box items-center">
               <Themes className="w-1/3 mx-auto aspect-square" />
               <li className="w-9 h-9 dropdown dropdown-bottom flex justify-center items-center">
-                <button tabIndex={0} role="button" className="btn ml-1 p-0 h-9 bg-base-300 border-none">
+                <button
+                  tabIndex={0}
+                  role="button"
+                  className="btn ml-1 p-0 h-9 bg-base-300 border-none"
+                >
                   {langs.map(
                     (lang, i) =>
                       i18n.language === lang.name && (
@@ -100,15 +112,16 @@ export function HeaderComponent() {
                       ),
                   )}
                 </button>
-                <ul tabIndex={-1} className="dropdown-content menu bg-base-100 rounded-box z-1 shadow-sm gap-2 before:bg-transparent" style={{marginLeft: 5}}>
+                <ul
+                  tabIndex={-1}
+                  className="dropdown-content menu bg-base-100 rounded-box z-1 shadow-sm gap-2 before:bg-transparent"
+                  style={{ marginLeft: 5 }}
+                >
                   {langs.map((lang, i) => {
                     if (lang.name === i18n.language) return;
                     return (
                       <li key={i}>
-                        <a
-                          href={`/${lang.name}`}
-                          className="p-0"
-                        >
+                        <a href={`/${lang.name}`} className="p-0">
                           <Image
                             width={24}
                             height={24}
@@ -139,7 +152,11 @@ export function HeaderComponent() {
           {navItems.map((item, i) => {
             return (
               <li key={i}>
-                <a className="text-clamp-subtext opacity-75" href={item.link}>
+                <a
+                  className="text-clamp-subtext opacity-75"
+                  href={item.link}
+                  onClick={closeDrawer}
+                >
                   {item.nome}
                 </a>
               </li>
