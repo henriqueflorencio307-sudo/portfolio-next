@@ -39,7 +39,7 @@ export function FooterComponent() {
             </aside>
             <nav className="flex gap-4 pt-3">
               <a
-                href="https://www.linkedin.com/in/henrique-florencio-dev"
+                href="https://www.linkedin.com/in/henriqueflorenciodev"
                 target="_blank"
               >
                 <svg

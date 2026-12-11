@@ -118,7 +118,7 @@ export default function RootLayout({
                 availableLanguage: "Portuguese",
               },
               sameAs: [
-                "https://www.linkedin.com/in/henrique-florencio-dev/",
+                "https://www.linkedin.com/in/henriqueflorenciodev/",
                 "https://github.com/henrique307",
               ],
             }),
