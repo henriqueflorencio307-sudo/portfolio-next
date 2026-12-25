@@ -78,9 +78,9 @@ export function Experiencia() {
     >
       <div className="text-left flex flex-col items-center w-full md:w-[90%]">
         <div className="flex flex-col md:flex-row items-center w-full justify-between">
-          <h1 className="text-clamp-subtitle font-bold text-center md:w-2/4 md:text-left">
+          <h2 className="text-clamp-subtitle font-bold text-center md:w-2/4 md:text-left">
             {experienceTranslation.header.left_header}
-          </h1>
+          </h2>
           <div className="w-full mt-5 md:mt-0 md:w-1/3">
             <h2 className="text-clamp-text text-center md:text-left text-accent uppercase tracking-widest font-mono">
               {experienceTranslation.header.right_header.main_header}
@@ -98,9 +98,9 @@ export function Experiencia() {
                 key={`exp-${i}`}
               >
                 {servicos[i].icon("size-14 mb-3 mx-auto")}
-                <h1 className="text-clamp-title font-bold bg-gradient-to-t from-primary to-indigo-500 text-transparent bg-clip-text">
+                <h3 className="text-clamp-title font-bold bg-gradient-to-t from-primary to-indigo-500 text-transparent bg-clip-text">
                   {servico.header}
-                </h1>
+                </h3>
                 <span className="text-clamp-text tracking-loose text-base-content inline-block mt-5">
                   {servico.description}
                 </span>

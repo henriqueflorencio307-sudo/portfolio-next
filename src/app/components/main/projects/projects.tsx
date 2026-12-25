@@ -2,7 +2,7 @@
 
 import { icons } from "../../../utils/icons/tech-icons";
 import { NewWindowIcon } from "../../../utils/icons/icons";
-import { LazyLoadImage } from "react-lazy-load-image-component";
+import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { Project, projectIcons } from "./utils/content";
 import { CSSProperties } from "react";
@@ -44,9 +44,9 @@ export function Projects() {
       <div className="text-left flex flex-col items-center mx-auto w-[90%]">
         <div className="flex justify-between w-[90%] items-end">
           <div className="text-center sm:text-left mx-auto sm:m-0">
-            <h1 className="text-accent uppercase text-clamp-text tracking-widest font-mono">
+            <p className="text-accent uppercase text-clamp-text tracking-widest font-mono">
               --- {projectsTranslations.header.main_header}
-            </h1>
+            </p>
             <h2 className="text-clamp-subtitle">
               {projectsTranslations.header.sub_header}
             </h2>
@@ -67,6 +67,7 @@ export function Projects() {
                     {project.github && (
                       <a
                         href={project.github}
+                        aria-label={`GitHub: ${project.title}`}
                         target="_blank"
                         className="cursor-pointer z-20 transition-opacity opacity-0 hover:opacity-100 absolute backdrop-brightness-[.15] w-full h-full flex justify-center items-center"
                       >
@@ -82,29 +83,25 @@ export function Projects() {
                         height={"100%"}
                         loading="lazy"
                         src={`https://www.youtube-nocookie.com/embed/${codigoYoutube}`}
-                        title="YouTube video player"
+                        title={project.title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
                       ></iframe>
                     ) : (
-                      <LazyLoadImage
-                        src={project.thumbnail}
-                        placeholder={
-                          <div className="skeleton h-full w-full"></div>
-                        }
-                        width={"100%"}
-                        height={"100%"}
+                      <Image
+                        src={`/${project.thumbnail}`}
+                        fill
+                        sizes="(min-width: 1280px) 25vw, (min-width: 768px) 36vw, 72vw"
                         alt={project.title}
-                        loading="lazy"
-                        className="object-cover object-center w-full h-full"
+                        className="object-cover object-center"
                       />
                     )}
                   </div>
                   <div className="bottom-0 w-full p-3 pt-0">
-                    <h1 className="text-clamp-subtitle cursor-default mt-2 font-semibold font-mono">
+                    <h3 className="text-clamp-subtitle cursor-default mt-2 font-semibold font-mono">
                       {project.title}
-                    </h1>
+                    </h3>
 
                     <article
                       style={scrollprops}
@@ -127,6 +124,7 @@ export function Projects() {
                       <a
                         hidden={youtubeVideo}
                         href={project.link}
+                        aria-label={`${projectsTranslations.projects.link_text}: ${project.title}`}
                         target="_blank"
                         className="text-secondary underline cursor-pointer text-xs flex items-center gap-1"
                       >

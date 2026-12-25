@@ -19,9 +19,9 @@ export function HeaderComponent() {
   }
 
   const langs = [
-    { url: "/images/languages/espanha.png", name: "es" },
-    { url: "/images/languages/reino-unido.png", name: "en" },
-    { url: "/images/languages/brasil.png", name: "pt" },
+    { url: "/images/languages/espanha.png", name: "es", label: "Español" },
+    { url: "/images/languages/reino-unido.png", name: "en", label: "English" },
+    { url: "/images/languages/brasil.png", name: "pt", label: "Português" },
   ];
 
   useEffect(() => {
@@ -103,7 +103,7 @@ export function HeaderComponent() {
                       i18n.language === lang.name && (
                         <Image
                           src={lang.url as string}
-                          alt={lang.name}
+                          alt={lang.label}
                           className="mx-auto"
                           width={26}
                           height={26}
@@ -121,12 +121,12 @@ export function HeaderComponent() {
                     if (lang.name === i18n.language) return;
                     return (
                       <li key={i}>
-                        <a href={`/${lang.name}`} className="p-0">
+                        <a href={`/${lang.name}`} hrefLang={lang.name} className="p-0">
                           <Image
                             width={24}
                             height={24}
                             src={lang.url as string}
-                            alt={lang.name}
+                            alt={lang.label}
                             className="rounded-full mx-auto max-h-8 max-w-8"
                           />
                         </a>

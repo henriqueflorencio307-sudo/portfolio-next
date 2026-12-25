@@ -33,8 +33,9 @@ export function Intro() {
         <div className="text-left">
           <h1 className="text-clamp-subtitle font-bold text-primary">
             {introTranslation.greetings}{" "}
+            <span className="sr-only">{introTranslation.typing_values.at(-1)}</span>
           </h1>
-          <div className="-translate-x-1 md:-translate-x-2 bg-gradient-to-r from-primary to-indigo-500 bg-clip-text text-transparent font-mono flex sm:flex-row w-fit text-clamp-title font-bold">
+          <div aria-hidden="true" className="-translate-x-1 md:-translate-x-2 bg-gradient-to-r from-primary to-indigo-500 bg-clip-text text-transparent font-mono flex sm:flex-row w-fit text-clamp-title font-bold">
             |
             <ReactTyped
               strings={introTranslation.typing_values}

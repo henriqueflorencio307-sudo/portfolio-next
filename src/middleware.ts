@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { locales } from './app/utils/seo';
 
-const locales = ['pt', 'en', 'es'];
 const defaultLocale = 'pt';
 
 export function middleware(request: NextRequest) {
@@ -17,8 +17,12 @@ export function middleware(request: NextRequest) {
   );
 
   if (!hasLocale) {
-    // Redireciona / → /pt
-    return NextResponse.redirect(new URL(`/${defaultLocale}${pathname}`, request.url));
+    // Redireciona / → /pt em um único salto permanente, preservando a query (utm etc.)
+    const path = pathname === '/' ? '' : pathname;
+    return NextResponse.redirect(
+      new URL(`/${defaultLocale}${path}${request.nextUrl.search}`, request.url),
+      308
+    );
   }
 
   return NextResponse.next();

@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
-import { useParams } from "next/navigation";
+import { useMemo } from "react";
+import { I18nextProvider } from "react-i18next";
 import i18n from "../translations/i18n";
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const params = useParams();
-  const locale = (params?.locale as string) || "pt";
+export function I18nProvider({
+  children,
+  locale,
+}: {
+  children: React.ReactNode;
+  locale: string;
+}) {
+  // One instance per locale: the server renders several locales in one process.
+  const instance = useMemo(() => i18n.cloneInstance({ lng: locale }), [locale]);
 
-  useEffect(() => {
-    if (i18n.language !== locale) {
-      i18n.changeLanguage(locale);
-    }
-  }, [locale]);
-
-  return <>{children}</>;
+  return <I18nextProvider i18n={instance}>{children}</I18nextProvider>;
 }

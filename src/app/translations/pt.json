@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Henrique Florencio | Desenvolvedor de Software Full Stack",
+    "description": "Desenvolvedor full stack freelancer com mais de 4 anos de experiência em sites, APIs REST, chatbots, automações e integrações de pagamento."
+  },
   "header": {
     "sections": [
       {
@@ -52,7 +56,7 @@
         },
         {
           "header": "Back End",
-          "description": "API's REST escaláveis e optimizadas, com documentação no Swagger e validação de dados!"
+          "description": "APIs REST escaláveis e otimizadas, com documentação no Swagger e validação de dados!"
         },
         {
           "header": "Ferramentas",
@@ -71,7 +75,7 @@
           {
             "title": "Olho na Cota",
             "thumbnail": "images/projects/olhoNaCota.png",
-            "description": "Projeto dedicado à analisar dados advindos da API puública oficial da camara dos deputados, detalhando e apresentando de formaorganizada despesas e fornecedores",
+            "description": "Projeto dedicado a analisar dados advindos da API pública oficial da Câmara dos Deputados, detalhando e apresentando de forma organizada despesas e fornecedores",
             "link": "https://olhonacota.com.br",
             "github": "https://github.com/henrique307/deputados"
           },
@@ -85,14 +89,14 @@
           {
             "title": "Ecommerce Confeitaria",
             "thumbnail": "images/projects/cakes&sweets.png",
-            "description": "E-comerce integrado com a API de pagamentos do Stripe, website tem o objetivo de apresentar ao cliente com beleza e concisão seus produtos e preços",
+            "description": "E-commerce integrado com a API de pagamentos do Stripe, website tem o objetivo de apresentar ao cliente com beleza e concisão seus produtos e preços",
             "link": "https://henrique307.github.io/bakery-website",
             "github": "https://github.com/henrique307/bakery-website"
           },
           {
             "title": "Hevor Travels",
             "thumbnail": "images/projects/hevor.png",
-            "description": "Site para agencia de viagens, site possui design responsivo e foi elaborado visando a melhor experiencia possível do usuário",
+            "description": "Site para agência de viagens, site possui design responsivo e foi elaborado visando a melhor experiência possível do usuário",
             "link": "https://henrique307.github.io/travels-website",
             "github": "https://github.com/henrique307/travels-website"
           },
@@ -120,7 +124,7 @@
           {
             "title": "REST API Petshop",
             "thumbnail": "images/projects/petshop-api.png",
-            "description": "API REST construida com NestJS (Framework que facilita a criação de API's Express de forma rápida e organizada) com atenticação JWT usando MongoDB como base de dados",
+            "description": "API REST construída com NestJS (Framework que facilita a criação de APIs Express de forma rápida e organizada) com autenticação JWT usando MongoDB como base de dados",
             "link": "https://petshop-api-3kbr.onrender.com/api/swagger",
             "github": "https://github.com/henrique307/petshop-api"
           },
@@ -182,7 +186,7 @@
         "failure": {
           "sending_error": {
             "header": "Houve um erro enviando sua mensagem",
-            "main": "Por favor tente novamente ou entre em contato comigo pelas minhas rede sociais no fundo da página!"
+            "main": "Por favor tente novamente ou entre em contato comigo pelas minhas redes sociais no fundo da página!"
           },
           "input_error": {
             "name": {

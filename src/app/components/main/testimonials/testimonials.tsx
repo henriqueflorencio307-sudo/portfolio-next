@@ -49,11 +49,11 @@ export function Testimonials() {
           <span className="text-clamp-text uppercase tracking-widest font-mono block mb-2 text-accent w-full text-center">
             {testimonialsTranslation.header.main_header}
           </span>
-          <h1 className="text-clamp-subtitle font-bold w-full text-center">
+          <h2 className="text-clamp-subtitle font-bold w-full text-center">
             {testimonialsTranslation.header.sub_header}
-          </h1>
+          </h2>
         </div>
-        <Splide aria-label="My Favorite Images" options={splideOptions}>
+        <Splide aria-label={testimonialsTranslation.header.main_header} options={splideOptions}>
           {testimonialsTranslation.testimonials.map((testemunho, i) => {
             return (
               <SplideSlide key={i}>
@@ -78,9 +78,9 @@ export function Testimonials() {
                       </div>
                     </div>
                     <div className="">
-                      <h1 className="text-clamp-text font-bold">
+                      <p className="text-clamp-text font-bold">
                         {testemunho.name}
-                      </h1>
+                      </p>
                       <span className="text-clamp-subtext opacity-50">
                         {testemunho.title}
                       </span>
