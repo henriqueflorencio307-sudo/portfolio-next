@@ -4,10 +4,10 @@ import {
   BackendIcon,
   FrontendIcon,
   OtherToolsIcons,
-  TopArrow,
 } from "../../../utils/icons/icons";
 import { icons } from "../../../utils/icons/tech-icons";
-import "./experience.css";
+import { trackPointer } from "../../../utils/trackPointer";
+import { SectionHeader } from "../sectionHeader";
 import { useTranslation } from "react-i18next";
 
 export function Experiencia() {
@@ -31,7 +31,8 @@ export function Experiencia() {
   }) as ServicesTranstalation;
   const servicos = [
     {
-      icon: (props: string) => <FrontendIcon className={props} />,
+      span: "lg:col-span-7",
+      Icon: FrontendIcon,
       tecnologies: [
         icons.IconHtml5,
         icons.IconReact,
@@ -44,7 +45,8 @@ export function Experiencia() {
       ],
     },
     {
-      icon: (props: string) => <BackendIcon className={props} />,
+      span: "lg:col-span-5",
+      Icon: BackendIcon,
       tecnologies: [
         icons.IconNestjs,
         icons.IconMysql,
@@ -58,7 +60,8 @@ export function Experiencia() {
       ],
     },
     {
-      icon: (props: string) => <OtherToolsIcons className={props} />,
+      span: "lg:col-span-12 lg:flex-row lg:items-center",
+      Icon: OtherToolsIcons,
       tecnologies: [
         icons.IconAmazonWebServices,
         icons.IconDocker,
@@ -72,54 +75,48 @@ export function Experiencia() {
   ];
 
   return (
-    <section
-      id="servicos"
-      className="py-12 px-8 md:px-16 bg-base-200 w-full flex justify-center text-base-content"
-    >
-      <div className="text-left flex flex-col items-center w-full md:w-[90%]">
-        <div className="flex flex-col md:flex-row items-center w-full justify-between">
-          <h2 className="text-clamp-subtitle font-bold text-center md:w-2/4 md:text-left">
-            {experienceTranslation.header.left_header}
-          </h2>
-          <div className="w-full mt-5 md:mt-0 md:w-1/3">
-            <h2 className="text-clamp-text text-center md:text-left text-accent uppercase tracking-widest font-mono">
-              {experienceTranslation.header.right_header.main_header}
-            </h2>
-            <span className="block text-clamp-subtitle opacity-75 text-center md:text-left">
-              {experienceTranslation.header.right_header.sub_header}
-            </span>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-8 sm:gap-5 justify-center lg:justify-between pt-16 w-full">
+    <section id="servicos" className="bg-base-200 py-24 lg:py-32">
+      <div className="shell">
+        <SectionHeader title={experienceTranslation.header.right_header.main_header}>
+          <p className="font-semibold">{experienceTranslation.header.left_header}</p>
+          <p className="mt-2 opacity-75">
+            {experienceTranslation.header.right_header.sub_header}
+          </p>
+        </SectionHeader>
+        <div className="grid gap-4 lg:grid-cols-12">
           {experienceTranslation.services.map((servico, i) => {
+            const { Icon, span, tecnologies } = servicos[i];
             return (
               <div
-                className="px-8 flex overflow-hidden flex-col text-center w-[80%] sm:w-96 md:w-86 pt-10 pb-14 bg-base-100 border-b-secondary border-b-2 relative"
                 key={`exp-${i}`}
+                onPointerMove={trackPointer}
+                className={`spotlight reveal flex flex-col justify-between gap-10 p-6 sm:p-9 ${span}`}
               >
-                {servicos[i].icon("size-14 mb-3 mx-auto")}
-                <h3 className="text-clamp-title font-bold bg-gradient-to-t from-primary to-indigo-500 text-transparent bg-clip-text">
-                  {servico.header}
-                </h3>
-                <span className="text-clamp-text tracking-loose text-base-content inline-block mt-5">
-                  {servico.description}
-                </span>
-                <div
-                  tabIndex={0}
-                  className={`flex flex-col left-0 z-0 w-full h-full absolute translate-y-[70%] focus:translate-y-0 focus:bg-black focus:bottom-0 focus:opacity-90 transition`}
-                >
-                  <TopArrow className="mt-3 lg:mt-6 scale-[.7] mx-auto cursor-pointer opacity-70 animate-float focus:display-none" />
-                  <ul className="w-1/2 justify-center align-center mt-10 lg:mt-12 mx-auto flex flex-wrap gap-5">
-                    {servicos[i].tecnologies.map((TechIcon, i) => {
-                      return (
-                        <li key={i}>
-                          <TechIcon className="text-white text-[1.6rem] sm:text-[1.7rem] lg:text-[1.8rem]" />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {/* <div tabIndex={0} className="z-10 absolute layer w-full h-full "></div> */}
+                <div className="max-w-md">
+                  <h3 className="flex items-center gap-3 text-clamp-title font-bold">
+                    <Icon className="size-8 text-primary" />
+                    {servico.header}
+                  </h3>
+                  <p className="mt-4 leading-relaxed opacity-80">
+                    {servico.description}
+                  </p>
                 </div>
+                <ul className="flex flex-wrap gap-2">
+                  {tecnologies.map((TechIcon, i) => (
+                    <li
+                      key={i}
+                      className="group/tech relative grid size-14 place-items-center border border-base-content/10 bg-base-200 text-3xl transition-colors duration-300 hover:bg-white"
+                    >
+                      <TechIcon className="transition-opacity duration-300 group-hover/tech:opacity-0" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 grid scale-75 place-items-center text-neutral-900 opacity-0 transition duration-300 group-hover/tech:scale-110 group-hover/tech:opacity-100"
+                      >
+                        <TechIcon colored />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}

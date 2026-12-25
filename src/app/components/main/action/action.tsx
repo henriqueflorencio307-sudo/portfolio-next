@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import "./action.css";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { showAlert } from "@/app/utils/showAlert";
@@ -11,16 +10,13 @@ import { showAlert } from "@/app/utils/showAlert";
 export function CallToAction() {
   const [form, setForm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, _] = useState<boolean | undefined>(
-    undefined
-  );
 
   const { t } = useTranslation("global");
   const actionTranslation = t("main.action", {
     returnObjects: true,
   }) as ActionTranslation;
 
-  async function toggle() {
+  function toggle() {
     setForm(!form);
   }
 
@@ -130,19 +126,20 @@ export function CallToAction() {
     try {
       setIsLoading(true);
 
-      await sendContactForm(data);
+      const res = await sendContactForm(data);
+      if (!res.ok) throw new Error(`/api/mail: ${res.status}`);
 
       showAlert({
-        title: "Mensagem enviada!",
-        message: "Mensagem enviada com sucesso!",
+        title: actionTranslation.form.success.header,
+        message: actionTranslation.form.success.main,
         status: "success",
       });
       
     } catch (e: unknown) {
       console.error(e);
       showAlert({
-        title: "Erro!",
-        message: "Houve um erro enviando a mensagem!",
+        title: actionTranslation.form.failure.sending_error.header,
+        message: actionTranslation.form.failure.sending_error.main,
         status: "error",
       });
     } finally {
@@ -152,133 +149,75 @@ export function CallToAction() {
 
   return (
     <section
-      className="hero min-h-[60svh] bg-gradient-to-t from-slate-950 to-accent"
       id="action"
+      className="overflow-clip bg-slate-950 bg-[radial-gradient(70rem_40rem_at_85%_0%,oklch(var(--a)/.75),transparent)] text-white"
     >
-      <div className="hero-overlay"></div>
-      {form ? (
-        <div className="hero">
-          <div className="hero-content pt-10 flex-col">
-            {errorMessage === undefined ? (
-              ""
-            ) : !errorMessage ? (
-              <div className="bg-error max-w-2xl text-center text-red-900 rounded-md  px-6 py-3">
-                <h2 className="text-clamp-title text-red-900 px-6 py-3 bold">
-                  {actionTranslation.form.failure.sending_error.header}
-                </h2>
-                <p className="text-clamp-subtitle">
-                  {actionTranslation.form.failure.sending_error.main}
-                </p>
-              </div>
-            ) : (
-              <div className="max-w-2xl bg-success text-center text-green-900 rounded-md  px-6 py-3">
-                <h2 className="text-3xl bold">
-                  {actionTranslation.form.success.header}
-                </h2>
-                <p className="text-xl text-center">
-                  {actionTranslation.form.success.main}
-                </p>
-              </div>
-            )}
-            <div className="card bg-base-200 p-5 pt-0 shrink-0 w-full shadow-2xl">
-              <form
-                className="card-body gap-4"
-                onSubmit={handleSubmit(onSubmit)}
-              >
-                <div className="flex flex-col form-control">
-                  <label className="label">
-                    <span
-                      className={`label-text ${errors.nome && "text-error"}`}
-                    >
-                      {errors.nome
-                        ? errors.nome?.message
-                        : actionTranslation.form.inputs.name.label}
-                    </span>
-                  </label>
-                  <input
-                    {...register("nome")}
-                    type="text"
-                    placeholder={actionTranslation.form.inputs.name.placeholder}
-                    className="input input-bordered rounded-none w-full text-base-content"
-                  />
-                </div>
-                <div className="flex flex-col form-control">
-                  <label className="label">
-                    <span
-                      className={`label-text ${errors.email && "text-error"}`}
-                    >
-                      {errors.email
-                        ? errors.email?.message
-                        : actionTranslation.form.inputs.email.label}
-                    </span>
-                  </label>
-                  <input
-                    {...register("email")}
-                    type="email"
-                    placeholder={
-                      actionTranslation.form.inputs.email.placeholder
-                    }
-                    className="input input-bordered rounded-none w-full text-base-content"
-                  />
-                </div>
-                <div className="flex flex-col form-control">
-                  <label className="label">
-                    <span
-                      className={`label-text ${
-                        errors.mensagem && "text-error"
-                      }`}
-                    >
-                      {errors.mensagem
-                        ? errors.mensagem?.message
-                        : actionTranslation.form.inputs.message.label}
-                    </span>
-                  </label>
-                  <textarea
-                    {...register("mensagem")}
-                    placeholder={
-                      actionTranslation.form.inputs.message.placeholder
-                    }
-                    className="py-2 h-32 input input-bordered rounded-none w-full text-base-content"
-                  />
-                </div>
-                <div className="flex justify-end form-control">
-                  <button
-                    className={`btn btn-primary rounded-none`}
-                    disabled={isLoading}
-                  >
-                    {isLoading && (
-                      <span className="loading loading-spinner"></span>
-                    )}
-                    {actionTranslation.form.comands.send}
-                  </button>
-                </div>
-              </form>
-            </div>
-            <div onClick={toggle} className="text-primary link link-hover">
-              {actionTranslation.form.comands.back}
-            </div>
-          </div>
+      <div className="shell grid items-center gap-12 py-24 lg:min-h-[70svh] lg:grid-cols-12 lg:py-32">
+        <div className={form ? "lg:col-span-6" : "lg:col-span-10"}>
+          <h2 className="display reveal-wipe text-2xl sm:text-clamp-section">
+            {actionTranslation.header}
+          </h2>
+          <p className="mt-7 max-w-2xl text-clamp-subtitle leading-relaxed text-white/85">
+            {actionTranslation.main}
+          </p>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-expanded={form}
+            className="btn btn-primary mt-9 rounded-none px-8"
+          >
+            {form ? actionTranslation.form.comands.back : actionTranslation.action}
+          </button>
         </div>
-      ) : (
-        <div
-          className={`hero-content text-center text-neutral-content transition-opacity duration-500`}
-        >
-          <div className="max-w-3xl py-10">
-            <h2 className="mb-5 text-clamp-title font-bold tracking-wider">
-              {actionTranslation.header}
-            </h2>
-            <p className="mb-5 my-8 opacity-75 text-clamp-subtitle px-2 leading-relaxed">
-              {actionTranslation.main}
-            </p>
-            <button
-              onClick={toggle}
-              className={`btn btn-primary btn-sm md:btn-md mt-3 px-8 btn-outline rounded-none`}
-            >
-              {actionTranslation.action}
+        {form && (
+          <form
+            noValidate
+            className="enter flex flex-col gap-5 border border-base-content/15 bg-base-200 p-6 text-base-content shadow-2xl sm:p-9 lg:col-span-6"
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <label className="form-control">
+              <span className={`label-text mb-2 ${errors.nome ? "text-error" : ""}`}>
+                {errors.nome?.message ?? actionTranslation.form.inputs.name.label}
+              </span>
+              <input
+                autoFocus
+                type="text"
+                {...register("nome")}
+                aria-invalid={!!errors.nome}
+                placeholder={actionTranslation.form.inputs.name.placeholder}
+                className="input input-bordered w-full rounded-none bg-base-100 focus:border-primary focus:outline-primary"
+              />
+            </label>
+            <label className="form-control">
+              <span className={`label-text mb-2 ${errors.email ? "text-error" : ""}`}>
+                {errors.email?.message ?? actionTranslation.form.inputs.email.label}
+              </span>
+              <input
+                type="email"
+                {...register("email")}
+                aria-invalid={!!errors.email}
+                placeholder={actionTranslation.form.inputs.email.placeholder}
+                className="input input-bordered w-full rounded-none bg-base-100 focus:border-primary focus:outline-primary"
+              />
+            </label>
+            <label className="form-control">
+              <span className={`label-text mb-2 ${errors.mensagem ? "text-error" : ""}`}>
+                {errors.mensagem?.message ?? actionTranslation.form.inputs.message.label}
+              </span>
+              <textarea
+                {...register("mensagem")}
+                aria-invalid={!!errors.mensagem}
+                placeholder={actionTranslation.form.inputs.message.placeholder}
+                className="input input-bordered w-full rounded-none bg-base-100 focus:border-primary focus:outline-primary h-36 py-3"
+              />
+            </label>
+            <button className="btn btn-primary self-end rounded-none px-8" disabled={isLoading}>
+              {isLoading && <span className="loading loading-spinner"></span>}
+              {actionTranslation.form.comands.send}
             </button>
-          </div>
-        </div>
-      )}
+          </form>
+        )}
+      </div>
     </section>
   );
 }

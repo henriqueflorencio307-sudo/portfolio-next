@@ -1,5 +1,3 @@
-import React, { SVGProps } from "react";
-
 export interface IconInterface {
   className?: string;
 }
@@ -88,10 +86,10 @@ export function Settings(props: IconInterface) {
 export function Themes(props: IconInterface) {
   return (
     <label
-      className={`swap swap-rotate scale-75 transition right-0 ${props.className}`}
+      className={`swap swap-rotate scale-75 transition has-[:focus-visible]:outline ${props.className}`}
     >
       {/* this hidden checkbox controls the state */}
-      <input type="checkbox" className="theme-controller" value="light" />
+      <input type="checkbox" aria-label="Light theme" className="theme-controller" value="light" />
 
       {/* sun icon */}
       <svg
@@ -165,25 +163,6 @@ export function NextArrow(props: IconInterface) {
         strokeLinecap="round"
         strokeLinejoin="round"
         d="m8.25 4.5 7.5 7.5-7.5 7.5"
-      />
-    </svg>
-  );
-}
-export function TopArrow(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      strokeWidth={1.5}
-      stroke="currentColor"
-      onClick={props.onClick}
-      className={`size-6 ${props.className}`}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="m4.5 15.75 7.5-7.5 7.5 7.5"
       />
     </svg>
   );

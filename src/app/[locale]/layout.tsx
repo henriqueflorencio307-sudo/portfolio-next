@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Archivo, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Providers } from "../providers";
 import en from "../translations/en.json";
@@ -6,6 +7,10 @@ import es from "../translations/es.json";
 import pt from "../translations/pt.json";
 import { languageAlternates, locales, siteUrl } from "../utils/seo";
 import "../globals.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "700", variable: "--font-jetbrains" });
+const playfair = Playfair_Display({ subsets: ["latin"], weight: "600", style: "italic", variable: "--font-playfair" });
 
 const content: Record<
   string,
@@ -107,7 +112,11 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={lang} className="scroll-smooth" data-theme="forest">
+    <html
+      lang={lang}
+      className={`${archivo.variable} ${jetbrains.variable} ${playfair.variable}`}
+      data-theme="forest"
+    >
       <head>
         <link
           rel="stylesheet"

@@ -1,5 +1,4 @@
-import { ReactElement } from "react";
-import { TechIconInterface, icons } from "../../../../utils/icons/tech-icons";
+import { icons } from "../../../../utils/icons/tech-icons";
 
 export interface Project {
   title: string;
@@ -7,7 +6,6 @@ export interface Project {
   thumbnail: string;
   link: string;
   github: string;
-  icons?: ((props: TechIconInterface) => ReactElement)[];
 }
 
 export const projectIcons = [

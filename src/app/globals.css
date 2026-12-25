@@ -2,34 +2,286 @@
 @tailwind components;
 @tailwind utilities;
 
-@theme {
-  --text-clamp_title: clamp(1.15rem, 2.5vw, 1.7rem);
-  --text-clamp_subtitle: clamp(0.9rem, 2vw, 1.15rem);
-  --text-clamp_text: clamp(0.85rem, 1.5vw, 1rem);
-  --text-clamp_subtext: clamp(0.75rem, 1vw, 0.8rem);
-}
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  body {
+    @apply bg-base-100 font-sans text-base-content antialiased;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  ::selection {
+    background: oklch(var(--p));
+    color: oklch(var(--pc));
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :focus-visible {
+    outline: 2px solid oklch(var(--p));
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .display {
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  /* Border light that follows the pointer; --mx/--my come from trackPointer. */
+  .spotlight {
+    @apply relative border border-base-content/10 bg-base-100;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(
+      22rem circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%),
+      oklch(var(--p)),
+      transparent
+    );
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Touch screens cannot hover, so they always get the full colour. */
+  @media (hover: hover) {
+    .spotlight:not(:hover, :focus-within) .project-shot {
+      filter: grayscale(0.6);
+    }
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid oklch(var(--bc) / 0.1);
+    background: oklch(var(--b1) / 0.85);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Keep the closed drawer's links out of the tab order. */
+  .drawer-toggle:not(:checked) ~ .drawer-side {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .nav-link {
+    background: linear-gradient(oklch(var(--p)) 0 0) left 100% / 0 2px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    background-size: 100% 2px;
+    color: oklch(var(--bc));
+  }
+
+  /* Hero deck */
+  .deck {
+    perspective: 1400px;
+  }
+
+  .deck-tilt {
+    transform-style: preserve-3d;
+    transform: rotateY(calc(-14deg + (var(--mx, 0.5) - 0.5) * 14deg))
+      rotateX(calc(7deg - (var(--my, 0.5) - 0.5) * 10deg));
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .deck-card {
+    position: absolute;
+    overflow: hidden;
+    border: 1px solid oklch(var(--bc) / 0.18);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+    transform: translateZ(var(--z));
+  }
+
+  /* Testimonials carousel, recoloured from Splide's sky blue */
+  /* Show the first quote before Splide loads, at its final height. */
+  .quotes.splide {
+    visibility: visible;
+  }
+
+  .quotes .splide__slide {
+    width: 100%;
+  }
+
+  .quotes .splide__pagination {
+    @apply static mt-10 h-11 items-center justify-start gap-2 p-0;
+  }
+
+  /* Hide the outgoing quote at once, so two texts never overlap mid-fade. */
+  .quotes.is-initialized .splide__slide:not(.is-active) {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+
+  .quotes .splide__pagination__page {
+    @apply m-0 h-1.5 w-6 rounded-none bg-base-content opacity-30 transition-all;
+  }
+
+  .quotes .splide__pagination__page.is-active {
+    @apply w-12 bg-primary opacity-100;
+    transform: none;
+  }
+
+  .quotes .splide__arrow {
+    @apply bottom-0 top-auto size-11 translate-y-0 rounded-none border border-solid border-base-content/20 bg-transparent opacity-100 transition-colors;
+  }
+
+  .quotes .splide__arrow:hover:not(:disabled) {
+    @apply border-primary bg-primary text-primary-content;
+  }
+
+  .quotes .splide__arrow svg {
+    @apply size-5 fill-none;
+  }
+
+  .quotes .splide__arrow--prev {
+    @apply left-auto right-14;
+  }
+
+  .quotes .splide__arrow--prev svg {
+    transform: scaleX(-1);
+  }
+
+  .quotes .splide__arrow--next {
+    @apply right-0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .enter {
+    animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .deck-card {
+    animation: deck-open 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .logo:hover .logo-cursor {
+    animation: blink 0.9s step-end infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-tilt {
+    transform: rotateY(-14deg) rotateX(7deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .site-header {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+
+  .scroll-progress {
+    display: block;
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: scroll();
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .reveal-wipe {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 28%;
+    }
+
+    .deck-scroll {
+      animation: deck-leave linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+@keyframes header-solid {
+  from {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3.5rem);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-10% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -20% 0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes deck-open {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) translateZ(-200px) rotate(-4deg);
+  }
+}
+
+@keyframes deck-leave {
+  to {
+    transform: translateY(5rem) scale(0.94);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }

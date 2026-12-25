@@ -1,24 +1,16 @@
 import { IconInterface } from "./icons/icons";
 
-interface LogoProps extends IconInterface {
-  displayVersion?: boolean;
-  hideBaseColorContent?: boolean;
-}
-
-export function Logo({ displayVersion, hideBaseColorContent = false, ...props }: LogoProps) {
-  const redTone = "text-red-500";
-
+export function Logo({ className = "" }: IconInterface) {
   return (
     <span
-      className={`select-none font-serif ${!hideBaseColorContent && "text-base-content"} italic ${props.className}`}
+      className={`logo inline-block select-none whitespace-nowrap font-logo font-semibold italic leading-none tracking-tight ${className}`}
     >
-      <span className={redTone}>H</span>ennri<span className={redTone}>D</span>
-      ev
-      {displayVersion && (
-        <span className="ml-1 opacity-50 text-clamp-subtext">
-          {/* {__APP_VERSION__} */}
-        </span>
-      )}
+      <span className="text-red-500">H</span>ennri
+      <span className="text-red-500">D</span>ev
+      <span
+        aria-hidden="true"
+        className="logo-cursor ml-[.08em] inline-block h-[.09em] w-[.4em] bg-[#1eb854]"
+      />
     </span>
   );
 }

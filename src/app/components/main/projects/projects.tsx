@@ -5,7 +5,20 @@ import { NewWindowIcon } from "../../../utils/icons/icons";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { Project, projectIcons } from "./utils/content";
-import { CSSProperties } from "react";
+import { trackPointer } from "../../../utils/trackPointer";
+import { SectionHeader } from "../sectionHeader";
+
+// Column spans (out of 12) by project order; each row adds up to 12.
+const spans = [
+  "lg:col-span-7", "lg:col-span-5",
+  "lg:col-span-5", "lg:col-span-7",
+  "lg:col-span-6", "lg:col-span-6",
+  "lg:col-span-7", "lg:col-span-5",
+  "lg:col-span-4", "lg:col-span-4", "lg:col-span-4",
+];
+
+// The other YouTube videos were recorded in 4:3.
+const widescreenVideos = ["e8CQXcSYPlo"];
 
 export function Projects() {
   interface ProjectsTranslations {
@@ -24,124 +37,93 @@ export function Projects() {
     returnObjects: true,
   }) as ProjectsTranslations;
 
-  for (const project in projectsTranslations.projects.cards) {
-    const projects = projectsTranslations.projects.cards;
-    const projectIndex = projects.indexOf(projects[project]);
-
-    projectsTranslations.projects.cards[project].icons =
-      projectIcons[projectIndex].icons;
-  }
-
-  const scrollprops: CSSProperties = {
-    scrollbarWidth: "thin",
-  };
+  const { link_text, cards } = projectsTranslations.projects;
 
   return (
-    <section
-      id="trabalhos"
-      className={`pb-32 pt-20 bg-base-100 w-full flex justify-center max-h-fit overflow-hidden relative transition-all duration-1000 text-base-content`}
-    >
-      <div className="text-left flex flex-col items-center mx-auto w-[90%]">
-        <div className="flex justify-between w-[90%] items-end">
-          <div className="text-center sm:text-left mx-auto sm:m-0">
-            <p className="text-accent uppercase text-clamp-text tracking-widest font-mono">
-              --- {projectsTranslations.header.main_header}
-            </p>
-            <h2 className="text-clamp-subtitle">
-              {projectsTranslations.header.sub_header}
-            </h2>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 justify-center lg:justify-between pt-4 w-full">
-          {projectsTranslations.projects.cards.map((project, i) => {
-            const youtubeVideo = project.link.includes("youtu.be/");
+    <section id="trabalhos" className="bg-base-100 py-24 lg:py-32">
+      <div className="shell">
+        <SectionHeader title={projectsTranslations.header.main_header}>
+          <p className="opacity-75">{projectsTranslations.header.sub_header}</p>
+        </SectionHeader>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+          {cards.map((project, i) => {
             const codigoYoutube = project.link.split("youtu.be/")[1];
 
             return (
-              <div
-                className="w-[80%] mx-auto py-10 inline gap-3"
+              <article
                 key={`trab-${i}`}
+                onPointerMove={trackPointer}
+                className={`spotlight reveal group flex flex-col !bg-base-200 ${spans[i] ?? "lg:col-span-4"}`}
               >
-                <div className="relative bg-base-300">
-                  <div className="relative aspect-[16/8] z-0">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        aria-label={`GitHub: ${project.title}`}
-                        target="_blank"
-                        className="cursor-pointer z-20 transition-opacity opacity-0 hover:opacity-100 absolute backdrop-brightness-[.15] w-full h-full flex justify-center items-center"
-                      >
-                        <icons.IconGithub className="text-5xl" />
-                      </a>
-                    )}
-                    {!youtubeVideo && (
-                      <div className="absolute w-full z-10 h-full backdrop-grayscale-[.45]"></div>
-                    )}
-                    {youtubeVideo ? (
-                      <iframe
-                        width={"100%"}
-                        height={"100%"}
-                        loading="lazy"
-                        src={`https://www.youtube-nocookie.com/embed/${codigoYoutube}`}
-                        title={project.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      ></iframe>
-                    ) : (
+                <div
+                  className={`relative overflow-hidden bg-base-300 md:aspect-auto ${codigoYoutube && !widescreenVideos.includes(codigoYoutube) ? "aspect-[4/3]" : "aspect-video"} ${i < 8 ? "md:h-64 xl:h-80" : "md:h-56"}`}
+                >
+                  {codigoYoutube ? (
+                    <iframe
+                      className="absolute inset-0 size-full"
+                      loading="lazy"
+                      src={`https://www.youtube-nocookie.com/embed/${codigoYoutube}`}
+                      title={project.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                    ></iframe>
+                  ) : (
+                    <a href={project.link} target="_blank" tabIndex={-1} aria-hidden="true">
                       <Image
                         src={`/${project.thumbnail}`}
                         fill
-                        sizes="(min-width: 1280px) 25vw, (min-width: 768px) 36vw, 72vw"
-                        alt={project.title}
-                        className="object-cover object-center"
+                        sizes="(min-width: 1024px) 45rem, (min-width: 768px) 50vw, 100vw"
+                        alt=""
+                        className="project-shot object-cover object-top transition duration-700 ease-out group-hover:scale-105"
                       />
-                    )}
-                  </div>
-                  <div className="bottom-0 w-full p-3 pt-0">
-                    <h3 className="text-clamp-subtitle cursor-default mt-2 font-semibold font-mono">
-                      {project.title}
-                    </h3>
-
-                    <article
-                      style={scrollprops}
-                      className="text-clamp-text opacity-75 mb-5 mt-1 max-h-[120px] overflow-y-auto"
-                    >
-                      {project.description}
-                    </article>
-
-                    <div className="flex mt-2 justify-between">
-                      <div className="flex items-center gap-2">
-                        {project.icons?.map((Icon, i) => {
-                          return (
-                            <Icon
-                              className="text-lg md:text-xl lg:text-xl select-none bg-gradient-to-t from-accent to-primary  text-transparent bg-clip-text"
-                              key={`icon-${i}`}
-                            />
-                          );
-                        })}
-                      </div>
-                      <a
-                        hidden={youtubeVideo}
-                        href={project.link}
-                        aria-label={`${projectsTranslations.projects.link_text}: ${project.title}`}
-                        target="_blank"
-                        className="text-secondary underline cursor-pointer text-xs flex items-center gap-1"
-                      >
-                        <span className="hidden sm:inline-block opacity-75">
-                          {projectsTranslations.projects.link_text}
-                        </span>{" "}
-                        <NewWindowIcon className="pt-1.5" />
-                      </a>
+                    </a>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  <h3 className="text-clamp-title font-bold leading-tight">
+                    {project.title}
+                  </h3>
+                  <p className="mb-7 mt-3 max-w-prose leading-relaxed opacity-75">
+                    {project.description}
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+                    <div className="flex items-center gap-3 text-primary">
+                      {projectIcons[i]?.icons.map((Icon, j) => (
+                        <Icon className="text-xl" key={`icon-${j}`} />
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-5 text-sm font-semibold">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          aria-label={`GitHub: ${project.title}`}
+                          target="_blank"
+                          className="nav-link flex items-center gap-2 py-1.5"
+                        >
+                          <icons.IconGithub className="text-lg" />
+                          GitHub
+                        </a>
+                      )}
+                      {!codigoYoutube && (
+                        <a
+                          href={project.link}
+                          aria-label={`${link_text}: ${project.title}`}
+                          target="_blank"
+                          className="nav-link flex items-center gap-2 py-1.5"
+                        >
+                          <span className="first-letter:uppercase inline-block">{link_text}</span>
+                          <NewWindowIcon className="!size-4 text-primary" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
-      <div className="h-20 w-full absolute bottom-0 flex justify-center items-center bg-gradient-to-t from-base-300 from-40%" />
     </section>
   );
 }

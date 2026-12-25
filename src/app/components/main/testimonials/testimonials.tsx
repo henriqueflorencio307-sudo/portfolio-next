@@ -1,10 +1,11 @@
 "use client";
 
-import { Options, Splide, SplideSlide } from "@splidejs/react-splide";
+import { Options, Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 import "@splidejs/splide/css/skyblue";
 import { NextArrow } from "../../../utils/icons/icons";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
+import { SectionHeader } from "../sectionHeader";
 
 export function Testimonials() {
   const splideOptions: Options = {
@@ -16,9 +17,6 @@ export function Testimonials() {
     pauseOnHover: true,
     interval: 4000,
     type: "fade",
-    classes: {
-      pagination: "splide__pagination translate-y-[50px]",
-    },
   };
 
   interface TestimonialTranslation {
@@ -40,66 +38,57 @@ export function Testimonials() {
   }) as TestimonialTranslation;
 
   return (
-    <div
-      id="avaliações"
-      className="py-32 px-2  bg-base-300 w-full flex justify-center text-base-content"
-    >
-      <div className="items-start w-[90%]">
-        <div className="w-full">
-          <span className="text-clamp-text uppercase tracking-widest font-mono block mb-2 text-accent w-full text-center">
-            {testimonialsTranslation.header.main_header}
-          </span>
-          <h2 className="text-clamp-subtitle font-bold w-full text-center">
-            {testimonialsTranslation.header.sub_header}
-          </h2>
-        </div>
-        <Splide aria-label={testimonialsTranslation.header.main_header} options={splideOptions}>
-          {testimonialsTranslation.testimonials.map((testemunho, i) => {
-            return (
-              <SplideSlide key={i}>
-                <div className="h-72 py-12 w-full mx-auto max-w-[50rem] flex flex-col justify-around">
-                  <span className="text-clamp-text block text-base-content opacity-75 text-center">
-                    {testemunho.evaluation}
-                  </span>
-                  <div className="flex gap-3 items-center justify-center">
-                    <div className="avatar">
-                      <div className="w-12 rounded-full">
-                        <Image
-                          width={6}
-                          height={6}
-                          unoptimized
-                          className="object-center object-cover"
-                          alt={`avaliação de ${testemunho.name}`}
-                          src={
-                            testemunho.profile ||
-                            `https://ui-avatars.com/api/?background=0D8ABC&color=fff&name=${testemunho.name}`
-                          }
-                        />
+    <section id="avaliações" className="overflow-clip bg-base-300 py-24 lg:py-32">
+      <div className="shell">
+        <SectionHeader title={testimonialsTranslation.header.main_header}>
+          <p className="opacity-75">{testimonialsTranslation.header.sub_header}</p>
+        </SectionHeader>
+        <Splide
+          hasTrack={false}
+          className="quotes reveal"
+          aria-label={testimonialsTranslation.header.main_header}
+          options={splideOptions}
+        >
+          <SplideTrack>
+            {testimonialsTranslation.testimonials.map((testemunho, i) => {
+              return (
+                <SplideSlide key={i}>
+                  <figure className="grid gap-8 lg:grid-cols-12">
+                    <blockquote className="text-pretty text-clamp-quote font-medium leading-snug lg:order-2 lg:col-span-9">
+                      {testemunho.evaluation}
+                    </blockquote>
+                    <figcaption className="flex items-center gap-4 self-start lg:col-span-3">
+                      <Image
+                        width={48}
+                        height={48}
+                        unoptimized
+                        className="size-12 object-cover"
+                        alt=""
+                        src={
+                          testemunho.profile ||
+                          `https://ui-avatars.com/api/?background=1eb854&color=000&name=${testemunho.name}`
+                        }
+                      />
+                      <div>
+                        <p className="font-bold">{testemunho.name}</p>
+                        <p className="text-sm opacity-75">{testemunho.title}</p>
                       </div>
-                    </div>
-                    <div className="">
-                      <p className="text-clamp-text font-bold">
-                        {testemunho.name}
-                      </p>
-                      <span className="text-clamp-subtext opacity-50">
-                        {testemunho.title}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </SplideSlide>
-            );
-          })}
-          <div className="splide__arrows hidden sm:block text-transparent text-xs font-bold">
-            <button className="splide__arrow splide__arrow--prev translate-x-[-22px]">
-              <NextArrow className="fill-transparent" />
+                    </figcaption>
+                  </figure>
+                </SplideSlide>
+              );
+            })}
+          </SplideTrack>
+          <div className="splide__arrows">
+            <button className="splide__arrow splide__arrow--prev">
+              <NextArrow />
             </button>
-            <button className="splide__arrow splide__arrow--next translate-x-[22px]">
+            <button className="splide__arrow splide__arrow--next">
               <NextArrow />
             </button>
           </div>
         </Splide>
       </div>
-    </div>
+    </section>
   );
 }
