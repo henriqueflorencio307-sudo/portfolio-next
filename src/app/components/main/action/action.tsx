@@ -154,7 +154,7 @@ export function CallToAction() {
     >
       <div className="shell grid items-center gap-12 py-24 lg:min-h-[70svh] lg:grid-cols-12 lg:py-32">
         <div className={form ? "lg:col-span-6" : "lg:col-span-10"}>
-          <h2 className="display reveal-wipe text-2xl sm:text-clamp-section">
+          <h2 className="display text-2xl leading-relaxed md:leading-tight font reveal-wipe sm:text-clamp-section">
             {actionTranslation.header}
           </h2>
           <p className="mt-7 max-w-2xl text-clamp-subtitle leading-relaxed text-white/85">
